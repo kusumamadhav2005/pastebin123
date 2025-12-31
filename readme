@@ -1,0 +1,228 @@
+Pastebin-Lite (Full-Stack Application)
+
+A lightweight Pastebin-like application built using Spring Boot, MongoDB, and React (Vite).
+Users can create text pastes with optional expiration rules and view limits, and retrieve them via a unique URL.
+
+Tech Stack
+Backend
+
+Java 21+
+
+Spring Boot
+
+Spring Web (REST API)
+
+Spring Data MongoDB
+
+MongoDB (local)
+
+Maven
+
+Frontend
+
+React (Vite)
+
+JavaScript
+
+Fetch API
+
+HTML / CSS
+
+Features
+
+Create a paste with text content
+
+Optional expiration:
+
+Time-to-live (TTL in seconds)
+
+Maximum number of views
+
+Unique URL generated for each paste
+
+Paste becomes unavailable after:
+
+Expiry time is reached
+
+View limit is exceeded
+
+RESTful API
+
+Simple React UI
+
+CORS-enabled frontend–backend communication
+
+Project Structure
+Backend
+pastebin-backend/
+ ├─ src/main/java/com/example/pastebin
+ │  ├─ controller/
+ │  ├─ service/
+ │  ├─ repository/
+ │  ├─ model/
+ │  ├─ dto/
+ │  ├─ exception/
+ │  └─ config/
+ └─ src/main/resources/
+    └─ application.yml
+
+Frontend
+pastebin-frontend/
+ ├─ src/
+ │  ├─ api/
+ │  ├─ pages/
+ │  ├─ App.jsx
+ │  └─ main.jsx
+ └─ package.json
+
+Backend Setup
+Prerequisites
+
+Java 21 or later
+
+Maven
+
+MongoDB running locally on port 27017
+
+MongoDB
+
+Create a database named:
+
+pastebin
+
+
+MongoDB will automatically create collections.
+
+Backend Configuration
+
+application.yml
+
+spring:
+  application:
+    name: pastebin
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/pastebin
+
+server:
+  port: 8080
+
+Run Backend
+cd pastebin-backend
+mvn clean install
+mvn spring-boot:run
+
+
+Backend will start at:
+
+http://localhost:8080
+
+Frontend Setup
+Prerequisites
+
+Node.js 18+
+
+npm
+
+Install & Run
+cd pastebin-frontend
+npm install
+npm run dev
+
+
+Frontend will run at:
+
+http://localhost:5173
+
+API Endpoints
+Create Paste
+
+POST /api/pastes
+
+{
+  "content": "Hello World",
+  "max_views": 3,
+  "ttl_seconds": 3600
+}
+
+
+Response:
+
+{
+  "id": "abc123",
+  "url": "http://localhost:8080/p/abc123"
+}
+
+Get Paste
+
+GET /api/pastes/{id}
+
+Response:
+
+{
+  "content": "Hello World",
+  "remainingViews": 2,
+  "expiresAt": null
+}
+
+Error Responses
+
+404 Not Found – Paste expired, view limit exceeded, or ID invalid
+
+500 Internal Server Error – Server-side failure (handled internally)
+
+CORS Configuration
+
+CORS is enabled on the backend to allow requests from:
+
+http://localhost:5173
+
+
+This allows browser-based API calls from the React frontend.
+
+Known Limitations
+
+Authentication is not implemented (public pastes only)
+
+Styling is minimal (focus is functionality)
+
+No syntax highlighting
+
+No persistence for frontend state after reload
+
+These are intentional for simplicity.
+
+Future Enhancements
+
+User authentication
+
+Private / password-protected pastes
+
+Syntax highlighting
+
+Paste editing
+
+Deployment (Docker / Cloud)
+
+How to Test
+
+Start MongoDB
+
+Start backend (port 8080)
+
+Start frontend (port 5173)
+
+Create a paste via UI
+
+Open generated link
+
+Refresh until views expire
+
+Author
+
+Developed as a full-stack learning project using Java Spring Boot and React.
+
+License
+
+This project is for educational purposes.
+
